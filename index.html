@@ -20,84 +20,39 @@
     --radius: 12px;
     --radius-sm: 8px;
   }
-  body {
-    font-family: -apple-system, 'Helvetica Neue', Arial, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    min-height: 100vh;
-  }
-  header {
-    background: #fff;
-    border-bottom: 1px solid var(--border);
-    padding: 16px 32px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    position: sticky;
-    top: 0;
-    z-index: 10;
-  }
-  header .logo {
-    width: 36px; height: 36px;
-    background: var(--teal-light);
-    border-radius: 8px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 18px;
-  }
+  body { font-family: -apple-system, 'Helvetica Neue', Arial, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+  header { background: #fff; border-bottom: 1px solid var(--border); padding: 16px 32px; display: flex; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 10; }
+  header .logo { width: 36px; height: 36px; background: var(--teal-light); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 18px; }
   header h1 { font-size: 17px; font-weight: 600; color: var(--text); }
   header p { font-size: 12px; color: var(--text-muted); }
+  .sync-status { margin-left: auto; font-size: 12px; display: flex; align-items: center; gap: 6px; color: var(--text-muted); }
+  .sync-dot { width: 7px; height: 7px; border-radius: 50%; background: #ccc; }
+  .sync-dot.synced { background: var(--teal); }
+  .sync-dot.syncing { background: #EF9F27; animation: pulse 1s infinite; }
+  .sync-dot.error { background: #E24B4A; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
   .container { max-width: 1100px; margin: 0 auto; padding: 28px 24px; }
-
-  /* Upload */
-  .upload-zone {
-    border: 2px dashed var(--border);
-    border-radius: var(--radius);
-    padding: 36px 24px;
-    text-align: center;
-    cursor: pointer;
-    transition: all 0.2s;
-    background: #fff;
-    margin-bottom: 24px;
-  }
+  .upload-zone { border: 2px dashed var(--border); border-radius: var(--radius); padding: 36px 24px; text-align: center; cursor: pointer; transition: all 0.2s; background: #fff; margin-bottom: 24px; }
   .upload-zone:hover, .upload-zone.drag { border-color: var(--teal); background: var(--teal-light); }
   .upload-icon { font-size: 40px; margin-bottom: 10px; }
   .upload-zone h2 { font-size: 16px; font-weight: 500; margin-bottom: 6px; }
   .upload-zone p { font-size: 13px; color: var(--text-muted); }
   .upload-zone strong { color: var(--teal); }
-
-  /* File tags */
   .file-history { margin-bottom: 20px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
   .file-history-label { font-size: 12px; color: var(--text-muted); margin-right: 4px; }
-  .file-tag {
-    display: inline-flex; align-items: center; gap: 6px;
-    background: #fff; border: 1px solid var(--border);
-    border-radius: 20px; padding: 4px 12px;
-    font-size: 12px; color: var(--text-muted);
-  }
+  .file-tag { display: inline-flex; align-items: center; gap: 6px; background: #fff; border: 1px solid var(--border); border-radius: 20px; padding: 4px 12px; font-size: 12px; color: var(--text-muted); }
   .file-tag .dot { width: 6px; height: 6px; background: var(--teal); border-radius: 50%; }
-
-  /* Metrics */
   .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 24px; }
-  .metric {
-    background: #fff; border: 1px solid var(--border);
-    border-radius: var(--radius-sm); padding: 14px 16px;
-  }
+  .metric { background: #fff; border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 14px 16px; }
   .metric-label { font-size: 12px; color: var(--text-muted); margin-bottom: 6px; }
   .metric-value { font-size: 22px; font-weight: 600; color: var(--text); }
   .metric-value.green { color: var(--teal-dark); }
   .metric-value.orange { color: #9a6500; }
-  .metric-value.red { color: #a32d2d; }
-
-  /* Section */
   .section { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 20px; overflow: hidden; }
   .section-header { padding: 14px 20px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
   .section-title { font-size: 14px; font-weight: 500; color: var(--text); }
   .section-body { padding: 20px; }
-
-  /* Chart */
   .chart-wrap { position: relative; height: 200px; }
-
-  /* Table */
   .table-scroll { overflow-x: auto; }
   table { width: 100%; border-collapse: collapse; font-size: 13px; }
   thead th { background: #f7f8f6; padding: 10px 12px; text-align: left; font-size: 11px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; border-bottom: 1px solid var(--border); white-space: nowrap; }
@@ -105,8 +60,6 @@
   tbody tr:last-child td { border-bottom: none; }
   tbody tr:hover { background: #fafaf8; }
   tfoot td { padding: 10px 12px; background: #f0f7f4; font-weight: 600; border-top: 1px solid var(--border); }
-
-  /* Badges */
   .badge { display: inline-block; font-size: 11px; padding: 3px 9px; border-radius: 20px; font-weight: 500; white-space: nowrap; }
   .badge-processing { background: #E1F5EE; color: #0F6E56; }
   .badge-cancelled { background: #FCEBEB; color: #A32D2D; }
@@ -114,55 +67,22 @@
   .badge-unpaid { background: #FAEEDA; color: #7a5000; }
   .badge-paid { background: #EAF3DE; color: #3B6D11; }
   .badge-timeout { background: #f0eded; color: #7a4040; }
-
-  /* Qty input */
   .qty-wrap { display: flex; align-items: center; gap: 6px; }
-  .qty-input {
-    width: 52px; padding: 4px 8px; font-size: 13px; text-align: center;
-    border: 1px solid var(--border); border-radius: 6px;
-    background: #fff; color: var(--text);
-    transition: border-color 0.15s;
-  }
+  .qty-input { width: 52px; padding: 4px 8px; font-size: 13px; text-align: center; border: 1px solid var(--border); border-radius: 6px; background: #fff; color: var(--text); transition: border-color 0.15s; }
   .qty-input:focus { outline: none; border-color: var(--teal); }
   .deduct-label { font-size: 11px; color: #a32d2d; white-space: nowrap; }
-
-  /* Final col */
   .final-col { font-weight: 600; color: var(--teal-dark); }
   .final-col.neg { color: #a32d2d; }
-
-  /* Order ID */
   .order-id { font-family: monospace; font-size: 11px; color: var(--text-muted); }
-
-  /* Buttons */
-  .btn {
-    display: inline-flex; align-items: center; gap: 6px;
-    padding: 7px 14px; font-size: 13px; font-weight: 500;
-    border: 1px solid var(--border); border-radius: var(--radius-sm);
-    background: #fff; color: var(--text); cursor: pointer;
-    transition: all 0.15s;
-  }
+  .btn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; font-size: 13px; font-weight: 500; border: 1px solid var(--border); border-radius: var(--radius-sm); background: #fff; color: var(--text); cursor: pointer; transition: all 0.15s; }
   .btn:hover { background: #f5f5f0; border-color: #ccc; }
   .btn-primary { background: var(--teal); color: #fff; border-color: var(--teal); }
   .btn-primary:hover { background: var(--teal-dark); border-color: var(--teal-dark); }
-
-  /* Empty */
   .empty { text-align: center; padding: 60px 24px; color: var(--text-muted); }
   .empty-icon { font-size: 48px; margin-bottom: 12px; }
   .empty h2 { font-size: 16px; font-weight: 500; margin-bottom: 6px; color: var(--text); }
-
-  /* Instructions banner */
-  .tip {
-    background: var(--teal-light); border: 1px solid #9FE1CB;
-    border-radius: var(--radius-sm); padding: 12px 16px;
-    font-size: 13px; color: var(--teal-dark); margin-bottom: 20px;
-    line-height: 1.6;
-  }
-
-  @media (max-width: 600px) {
-    .container { padding: 16px 12px; }
-    header { padding: 12px 16px; }
-    .metrics { grid-template-columns: repeat(2, 1fr); }
-  }
+  .tip { background: var(--teal-light); border: 1px solid #9FE1CB; border-radius: var(--radius-sm); padding: 12px 16px; font-size: 13px; color: var(--teal-dark); margin-bottom: 20px; line-height: 1.6; }
+  @media (max-width: 600px) { .container { padding: 16px 12px; } header { padding: 12px 16px; } .metrics { grid-template-columns: repeat(2, 1fr); } }
 </style>
 </head>
 <body>
@@ -173,12 +93,15 @@
     <h1>【內內 x 上信饌玉】分潤報表</h1>
     <p>端午聯名開團 — 即時分潤計算系統</p>
   </div>
+  <div class="sync-status" id="syncStatus">
+    <div class="sync-dot" id="syncDot"></div>
+    <span id="syncText">連線中...</span>
+  </div>
 </header>
 
 <div class="container">
-
   <div class="tip">
-    💡 每天從後台下載最新 Excel 報表後，直接拖曳到下方區塊即可更新。系統會自動合併資料、排除重複訂單，並在右側欄位手動填入禮盒數量後，即時計算最終分潤金額。
+    💡 每天從後台下載最新 Excel 報表後，直接拖曳到下方區塊即可更新。填入禮盒數量後會自動雲端儲存，內內重新整理頁面即可看到最新資料。
   </div>
 
   <div class="upload-zone" id="uploadZone">
@@ -192,18 +115,12 @@
 
   <div id="dashboard" style="display:none">
     <div class="metrics" id="metricsGrid"></div>
-
     <div class="section">
-      <div class="section-header">
-        <span class="section-title">📈 每日結算金額趨勢</span>
-      </div>
+      <div class="section-header"><span class="section-title">📈 每日結算金額趨勢</span></div>
       <div class="section-body">
-        <div class="chart-wrap">
-          <canvas id="trendChart" role="img" aria-label="每日訂單結算金額折線圖"></canvas>
-        </div>
+        <div class="chart-wrap"><canvas id="trendChart" role="img" aria-label="每日訂單結算金額折線圖"></canvas></div>
       </div>
     </div>
-
     <div class="section">
       <div class="section-header">
         <span class="section-title">📋 訂單明細</span>
@@ -236,16 +153,63 @@
     <h2>尚未上傳報表</h2>
     <p>請將每日從後台下載的 Excel 檔案拖曳至上方區塊</p>
   </div>
-
 </div>
 
 <script>
+const API = 'https://script.google.com/macros/s/AKfycbxwQHtVQzMDrcHHtNUUszlVnR1G9lER-i1r4SKJgKtmRsEpbs20z8s0XOs0zNvST_RQ/exec';
+
 let allOrders = [];
 let fileNames = [];
+let savedData = {};
 let trendChartInstance = null;
 
 const zone = document.getElementById('uploadZone');
 const input = document.getElementById('fileInput');
+
+function setSyncStatus(state, text) {
+  const dot = document.getElementById('syncDot');
+  const label = document.getElementById('syncText');
+  dot.className = 'sync-dot ' + state;
+  label.textContent = text;
+}
+
+async function loadFromSheets() {
+  setSyncStatus('syncing', '讀取雲端資料...');
+  try {
+    const res = await fetch(API);
+    savedData = await res.json();
+    setSyncStatus('synced', '已同步');
+    applyCloudData();
+    renderAll();
+  } catch (e) {
+    setSyncStatus('error', '雲端連線失敗');
+  }
+}
+
+function applyCloudData() {
+  allOrders.forEach(o => {
+    if (savedData[o.id]) {
+      o.giftBox = savedData[o.id].giftBox || 0;
+      o.smallBox = savedData[o.id].smallBox || 0;
+    }
+  });
+}
+
+async function saveToSheets() {
+  setSyncStatus('syncing', '儲存中...');
+  try {
+    const payload = allOrders.map(o => ({ id: o.id, giftBox: o.giftBox, smallBox: o.smallBox }));
+    await fetch(API, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    setSyncStatus('synced', '已儲存 ' + new Date().toLocaleTimeString('zh-TW', { hour: '2-digit', minute: '2-digit' }));
+  } catch (e) {
+    setSyncStatus('error', '儲存失敗');
+  }
+}
 
 zone.addEventListener('click', () => input.click());
 zone.addEventListener('dragover', e => { e.preventDefault(); zone.classList.add('drag'); });
@@ -271,7 +235,7 @@ function handleFiles(files) {
           if (i === 0) return;
           const orderNo = String(row[3] || '').trim();
           if (!orderNo || orderNo === '訂單號碼' || existingIds.has(orderNo)) return;
-          allOrders.push({
+          const o = {
             id: orderNo,
             date: String(row[4] || '').trim(),
             status: String(row[5] || '').trim(),
@@ -281,7 +245,12 @@ function handleFiles(files) {
             commission: parseNT(row[10]),
             giftBox: 0,
             smallBox: 0
-          });
+          };
+          if (savedData[orderNo]) {
+            o.giftBox = savedData[orderNo].giftBox || 0;
+            o.smallBox = savedData[orderNo].smallBox || 0;
+          }
+          allOrders.push(o);
           existingIds.add(orderNo);
         });
         if (!fileNames.includes(file.name)) fileNames.push(file.name);
@@ -294,9 +263,7 @@ function handleFiles(files) {
   });
 }
 
-function getFinal(o) {
-  return o.commission - (o.giftBox * 103) - (o.smallBox * 41);
-}
+function getFinal(o) { return o.commission - (o.giftBox * 103) - (o.smallBox * 41); }
 
 function statusBadge(s) {
   if (s === '處理中') return `<span class="badge badge-processing">${s}</span>`;
@@ -349,6 +316,12 @@ function renderAll() {
   renderChart();
 }
 
+let saveTimer = null;
+function scheduleAutoSave() {
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => saveToSheets(), 1500);
+}
+
 function renderTable() {
   const tbody = document.getElementById('ordersBody');
   tbody.innerHTML = allOrders.map((o, idx) => {
@@ -396,6 +369,7 @@ function renderTable() {
       if (type === 'gift') allOrders[idx].giftBox = val;
       else allOrders[idx].smallBox = val;
       renderAll();
+      scheduleAutoSave();
     });
   });
 }
@@ -431,14 +405,8 @@ function renderChart() {
       maintainAspectRatio: false,
       plugins: { legend: { display: false } },
       scales: {
-        y: {
-          ticks: { callback: v => 'NT$' + v.toLocaleString(), font: { size: 11 } },
-          grid: { color: 'rgba(0,0,0,0.05)' }
-        },
-        x: {
-          ticks: { font: { size: 11 }, autoSkip: false, maxRotation: 30 },
-          grid: { display: false }
-        }
+        y: { ticks: { callback: v => 'NT$' + v.toLocaleString(), font: { size: 11 } }, grid: { color: 'rgba(0,0,0,0.05)' } },
+        x: { ticks: { font: { size: 11 }, autoSkip: false, maxRotation: 30 }, grid: { display: false } }
       }
     }
   });
@@ -457,6 +425,8 @@ document.getElementById('exportBtn').addEventListener('click', () => {
   const today = new Date().toISOString().slice(0, 10);
   XLSX.writeFile(wb, `內內分潤報表_${today}.xlsx`);
 });
+
+loadFromSheets();
 </script>
 </body>
 </html>
